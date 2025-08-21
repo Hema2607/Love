@@ -1,0 +1,120 @@
+.countdown-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.countdown-content {
+  max-width: 800px;
+  z-index: 10;
+}
+
+.countdown-title {
+  font-size: 3rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 3rem;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.time-unit {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--border);
+  transition: all 0.3s ease;
+}
+
+.time-unit:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(220, 38, 38, 0.2);
+}
+
+.time-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  animation: numberPulse 2s ease-in-out infinite;
+}
+
+@keyframes numberPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.time-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.countdown-message {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--foreground);
+  font-style: italic;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .countdown-title {
+    font-size: 2.2rem;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .time-unit {
+    padding: 1.5rem 1rem;
+  }
+
+  .time-number {
+    font-size: 2.5rem;
+  }
+
+  .countdown-message {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-title {
+    font-size: 1.8rem;
+  }
+
+  .time-number {
+    font-size: 2rem;
+  }
+
+  .time-label {
+    font-size: 0.9rem;
+  }
+
+  .countdown-message {
+    font-size: 1rem;
+    padding: 0 10px;
+  }
+}
